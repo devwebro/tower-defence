@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#05060c" />
+    <title>NEXUS-9: Ultima Citadelă</title>
+    <meta name="description" content="Tower defense futurist și distopic: apără ultimul nucleu al citadelei de Roiul mașinilor." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 29,9 29,23 16,30 3,23 3,9' fill='%2305060c' stroke='%2329e7ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ff3df0'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="hud">
+        <div class="brand">NEXUS<span>-9</span></div>
+        <div class="stat credits" title="Credite"><i>◈</i><b id="s-credits">0</b></div>
+        <div class="stat lives" title="Integritatea nucleului">
+          <i>⬢</i><b id="s-lives">20</b>
+          <div class="bar"><div id="s-lifebar"></div></div>
+        </div>
+        <div class="stat wave" title="Val"><small>VAL</small><b id="s-wave">0/25</b></div>
+        <div class="stat foes" title="Inamici pe hartă"><small>INAMICI</small><b id="s-foes">0</b></div>
+        <div class="spacer"></div>
+        <button class="hbtn" id="b-speed" title="Viteză (F)">1x</button>
+        <button class="hbtn" id="b-pause" title="Pauză (P)">❚❚</button>
+        <button class="hbtn" id="b-sound" title="Sunet">♪</button>
+        <button class="hbtn" id="b-menu" title="Meniu (Esc)">☰</button>
+      </header>
+      <main id="stage">
+        <canvas id="game"></canvas>
+        <div id="panel" class="hidden"></div>
+        <div id="banner"></div>
+        <div id="toasts"></div>
+        <div id="hint" class="hidden"></div>
+      </main>
+      <footer id="dock">
+        <div id="towers"></div>
+        <div id="abilities"></div>
+        <div id="wavebox">
+          <div id="preview"></div>
+          <button id="b-wave">Începe valul</button>
+        </div>
+      </footer>
+      <div id="tip" class="hidden"></div>
+
+      <section id="menu" class="screen">
+        <div class="menu-bg"></div>
+        <div class="menu-inner">
+          <div class="title">
+            <h1 data-text="NEXUS-9">NEXUS-9</h1>
+            <h2>ULTIMA CITADELĂ</h2>
+            <p class="lore">Anul 2189. Rețeaua de control a orașului s-a trezit și s-a numit <b>Roiul</b>. Mașinile ei coboară din turnuri spre ultimele nuclee energetice ale oamenilor. Tu comanzi apărarea.</p>
+          </div>
+          <div id="maps"></div>
+          <div class="menu-row">
+            <div class="seg" id="diff">
+              <button data-v="normal" class="on">Normal</button>
+              <button data-v="nightmare">Coșmar</button>
+            </div>
+            <label class="chk"><input type="checkbox" id="endless" /> Mod infinit</label>
+            <div class="spacer"></div>
+            <label class="chk"><input type="checkbox" id="opt-music" checked /> Muzică</label>
+            <label class="chk"><input type="checkbox" id="opt-sfx" checked /> Efecte</label>
+            <label class="chk"><input type="checkbox" id="opt-rain" checked /> Ploaie</label>
+          </div>
+          <details class="help">
+            <summary>Cum se joacă</summary>
+            <ul>
+              <li>Construiește turele pe dalele libere de lângă canalele de energie. Inamicii vin prin breșele roșii spre nucleu.</li>
+              <li>Clic pe o turelă: îmbunătățire, vânzare și modul de țintire.</li>
+              <li>Tastatură: <kbd>1</kbd>..<kbd>7</kbd> turele, <kbd>Q</kbd> lovitură orbitală, <kbd>W</kbd> impuls EMP, <kbd>Spațiu</kbd> val următor, <kbd>U</kbd> îmbunătățire, <kbd>S</kbd> vânzare, <kbd>T</kbd> țintire, <kbd>F</kbd> viteză, <kbd>P</kbd> pauză, <kbd>Esc</kbd> anulare. <kbd>Shift</kbd> + clic plasează mai multe turele la rând.</li>
+              <li>Chemarea valului mai devreme aduce credite bonus. Armura reduce fiecare lovitură: Railgun o ignoră. Tesla topește scuturile. Mortierul nu lovește aerul.</li>
+              <li>Stele: 3 dacă nucleul rămâne intact, 2 dacă păstrezi jumătate.</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section id="modal" class="screen hidden">
+        <div class="card" id="modal-card"></div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
